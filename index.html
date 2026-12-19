@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Babbo Natale segreto</title>
-<meta name="claude:search" content="App per il sorteggio del Babbo Natale segreto, come Drawnames o Secret Santa. Ogni partecipante apre il proprio link personale e tira il nome della persona a cui fare il regalo. Include un'area admin con password per aggiungere i nomi, avviare il sorteggio e copiare i messaggi con i link da mandare. Aspetto sobrio verde e rosso con biglietto regalo.">
+<meta name="claude:search" content="App per il sorteggio del Babbo Natale segreto, come Drawnames o Secret Santa. Ogni partecipante sceglie il proprio nome, inserisce il proprio codice e tira il nome della persona a cui fare il regalo. Include un'area admin con password per aggiungere i nomi, avviare il sorteggio e copiare i messaggi con i codici da mandare. Aspetto sobrio verde e rosso con biglietto regalo.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;700&display=swap">
 <style id="css">
@@ -147,6 +147,11 @@ button.linkbtn { border: 0; background: none; min-height: 40px; padding: 4px 0; 
 .pick { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .pickbtn { width: 100%; text-align: left; min-height: 58px; font-size: 1.15rem; font-weight: 500; padding: 12px 18px; background: var(--surface); color: var(--fg); border: 1.5px solid var(--line); }
 .pickbtn:hover:not(:disabled) { border-color: var(--pine); background: var(--surface); }
+.codeinput { font-size: 1.6rem; letter-spacing: 0.3em; text-align: center; }
+.acol { display: flex; flex-direction: column; gap: 2px; flex: 1 1 120px; min-width: 0; }
+.acol span { overflow-wrap: anywhere; font-weight: 500; }
+.code { font-family: var(--display); font-size: 1.1rem; letter-spacing: 0.15em; color: var(--fg); }
+.foot { justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .toast { position: fixed; left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); max-width: 528px; margin: 0 auto; padding: 12px 16px; border-radius: 8px; background: var(--pine); color: var(--bg); font-weight: 500; z-index: 20; }
 
 .fade { animation: rise 0.35s ease-out; }
@@ -155,7 +160,7 @@ button.linkbtn { border: 0; background: none; min-height: 40px; padding: 4px 0; 
 footer { display: flex; }
 </style>
 <div id="app"></div>
-<script type="application/json" id="state">{"v":1,"names":[{"id":"nmxuo0rdajn70","name":"Gisele"},{"id":"nmxuo0rdatltv","name":"Fabio"},{"id":"nmxuo0rdam1ko","name":"Rebecca"},{"id":"nmxuo0rdaik04","name":"Inelde"},{"id":"nmxuo0rdag734","name":"Sarah"},{"id":"nmxuo0rday6vq","name":"Rosangela"},{"id":"nmxuo0rdatogz","name":"Raffy"},{"id":"nmxuo0rda19bw","name":"Jean"},{"id":"nmxuo0rda54zq","name":"Higor"},{"id":"nmxuo0rdage2i","name":"Raquel"},{"id":"nmxuo0rdad5ox","name":"Fausto"}],"started":true,"a":"eyJubXh1bzByZGFnNzM0Ijoibm14dW8wcmRhbTFrbyIsIm5teHVvMHJkYW0xa28iOiJubXh1bzByZGF5NnZxIiwibm14dW8wcmRheTZ2cSI6Im5teHVvMHJkYTE5YnciLCJubXh1bzByZGExOWJ3Ijoibm14dW8wcmRhdG9neiIsIm5teHVvMHJkYXRvZ3oiOiJubXh1bzByZGF0bHR2Iiwibm14dW8wcmRhdGx0diI6Im5teHVvMHJkYWdlMmkiLCJubXh1bzByZGFnZTJpIjoibm14dW8wcmRhZDVveCIsIm5teHVvMHJkYWQ1b3giOiJubXh1bzByZGFpazA0Iiwibm14dW8wcmRhaWswNCI6Im5teHVvMHJkYWpuNzAiLCJubXh1bzByZGFqbjcwIjoibm14dW8wcmRhNTR6cSIsIm5teHVvMHJkYTU0enEiOiJubXh1bzByZGFnNzM0In0=","done":[],"base":"https://claude.ai/artifact/SzLYvj7wVvwFJg9nrSzJDn","budget":"15","date":"24/12/2026"}</script>
+<script type="application/json" id="state">{"v":1,"names":[{"id":"nmxuo0rdajn70","name":"Gisele"},{"id":"nmxuo0rdatltv","name":"Fabio"},{"id":"nmxuo0rdam1ko","name":"Rebecca"},{"id":"nmxuo0rdaik04","name":"Inelde"},{"id":"nmxuo0rdag734","name":"Sarah"},{"id":"nmxuo0rday6vq","name":"Rosangela"},{"id":"nmxuo0rdatogz","name":"Raffy"},{"id":"nmxuo0rda19bw","name":"Jean"},{"id":"nmxuo0rda54zq","name":"Higor"},{"id":"nmxuo0rdage2i","name":"Raquel"},{"id":"nmxuo0rdad5ox","name":"Fausto"}],"started":true,"a":"eyJubXh1bzByZGFnNzM0Ijoibm14dW8wcmRhbTFrbyIsIm5teHVvMHJkYW0xa28iOiJubXh1bzByZGF5NnZxIiwibm14dW8wcmRheTZ2cSI6Im5teHVvMHJkYTE5YnciLCJubXh1bzByZGExOWJ3Ijoibm14dW8wcmRhdG9neiIsIm5teHVvMHJkYXRvZ3oiOiJubXh1bzByZGF0bHR2Iiwibm14dW8wcmRhdGx0diI6Im5teHVvMHJkYWdlMmkiLCJubXh1bzByZGFnZTJpIjoibm14dW8wcmRhZDVveCIsIm5teHVvMHJkYWQ1b3giOiJubXh1bzByZGFpazA0Iiwibm14dW8wcmRhaWswNCI6Im5teHVvMHJkYWpuNzAiLCJubXh1bzByZGFqbjcwIjoibm14dW8wcmRhNTR6cSIsIm5teHVvMHJkYTU0enEiOiJubXh1bzByZGFnNzM0In0=","done":[],"base":"https://claude.ai/artifact/SzLYvj7wVvwFJg9nrSzJDn","budget":"15","date":"24/12/2026","codes":{"nmxuo0rdajn70":"1015","nmxuo0rdatltv":"5862","nmxuo0rdam1ko":"8131","nmxuo0rdaik04":"2116","nmxuo0rdag734":"6854","nmxuo0rday6vq":"7069","nmxuo0rdatogz":"7668","nmxuo0rda19bw":"1891","nmxuo0rda54zq":"3877","nmxuo0rdage2i":"4305","nmxuo0rdad5ox":"6223"}}</script>
 <script id="main">
 (function () {
   "use strict";
@@ -167,7 +172,7 @@ footer { display: flex; }
   /* Parti fisse del documento, usate per ripubblicare la pagina con lo stato aggiornato. */
   var SK_OPEN = '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>';
   var TITLE_TAG = '<title>Babbo Natale segreto</title>';
-  var META_SEARCH = '<meta name="claude:search" content="App per il sorteggio del Babbo Natale segreto, come Drawnames o Secret Santa. Ogni partecipante apre il proprio link personale e tira il nome della persona a cui fare il regalo. Include un\'area admin con password per aggiungere i nomi, avviare il sorteggio e copiare i messaggi con i link da mandare. Aspetto sobrio verde e rosso con biglietto regalo.">';
+  var META_SEARCH = '<meta name="claude:search" content="App per il sorteggio del Babbo Natale segreto, come Drawnames o Secret Santa. Ogni partecipante sceglie il proprio nome, inserisce il proprio codice e tira il nome della persona a cui fare il regalo. Include un\'area admin con password per aggiungere i nomi, avviare il sorteggio e copiare i messaggi con i codici da mandare. Aspetto sobrio verde e rosso con biglietto regalo.">';
   var META_FIT = '<meta name="claude:viewport-fit-sides" content="cover">';
   var FONT_LINK = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;700&display=swap">';
   var MAIN_SRC = $("main").textContent;
@@ -182,6 +187,7 @@ footer { display: flex; }
   S.base = typeof S.base === "string" ? S.base : "";
   S.budget = typeof S.budget === "string" ? S.budget : "";
   S.date = typeof S.date === "string" ? S.date : "";
+  S.codes = (S.codes && typeof S.codes === "object" && !Array.isArray(S.codes)) ? S.codes : {};
 
   function ss(k, v) {
     try {
@@ -193,7 +199,7 @@ footer { display: flex; }
 
   var view = "home";
   var me = null, revealed = null, tossing = false;
-  var confirmReset = false, busy = false, adminMsg = "", loginErr = "";
+  var confirmReset = false, busy = false, adminMsg = "", loginErr = "", codeErr = "";
   adminMsg = ss("bns-msg") || "";
   ss("bns-msg", null);
 
@@ -213,7 +219,15 @@ footer { display: flex; }
       showAgain: "Mostra di nuovo il mio nome",
       notStarted: "Il sorteggio non è ancora iniziato. Riapri questo link tra poco.",
       err: "Qualcosa non va con il sorteggio. Avvisa l’organizzatore.",
-      change: "Cambia lingua"
+      change: "Cambia lingua",
+      who: "Chi sei?",
+      whoHint: "Tocca il tuo nome. Poi ti serve il codice che ti ha mandato l’organizzatore.",
+      codeTitle: "Inserisci il tuo codice",
+      codeHint: "È il codice che ti ha mandato l’organizzatore in privato.",
+      codeLabel: "Codice",
+      cont: "Continua",
+      wrong: "Codice non corretto. Riprova.",
+      back: "Indietro"
     },
     en: {
       hi: "Hi",
@@ -229,7 +243,15 @@ footer { display: flex; }
       showAgain: "Show my name again",
       notStarted: "The draw hasn’t started yet. Open this link again soon.",
       err: "Something went wrong with the draw. Let the organiser know.",
-      change: "Change language"
+      change: "Change language",
+      who: "Who are you?",
+      whoHint: "Tap your name. Then you’ll need the code the organiser sent you.",
+      codeTitle: "Enter your code",
+      codeHint: "It’s the code the organiser sent you privately.",
+      codeLabel: "Code",
+      cont: "Continue",
+      wrong: "Incorrect code. Try again.",
+      back: "Back"
     },
     pt: {
       hi: "Oi",
@@ -245,7 +267,15 @@ footer { display: flex; }
       showAgain: "Mostrar meu nome de novo",
       notStarted: "O sorteio ainda não começou. Abra este link novamente em breve.",
       err: "Algo deu errado com o sorteio. Avise o organizador.",
-      change: "Mudar idioma"
+      change: "Mudar idioma",
+      who: "Quem é você?",
+      whoHint: "Toque no seu nome. Depois você vai precisar do código que o organizador enviou.",
+      codeTitle: "Digite seu código",
+      codeHint: "É o código que o organizador enviou em particular.",
+      codeLabel: "Código",
+      cont: "Continuar",
+      wrong: "Código incorreto. Tente de novo.",
+      back: "Voltar"
     }
   };
   var lang = null;
@@ -273,27 +303,15 @@ footer { display: flex; }
   }
   function newId() { return "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
   function clone() {
-    return { v: 1, names: S.names.slice(), started: S.started, a: S.a, done: S.done.slice(), base: S.base, budget: S.budget, date: S.date };
+    return { v: 1, names: S.names.slice(), started: S.started, a: S.a, done: S.done.slice(), codes: Object.assign({}, S.codes), base: S.base, budget: S.budget, date: S.date };
   }
 
-  /* Il link personale e' la pagina con # e l'identificativo della persona. */
-  function hashId() {
-    var h = "";
-    try { h = decodeURIComponent((location.hash || "").replace(/^#/, "")); } catch (e) { h = ""; }
-    return h;
-  }
+  function newCode() { return String(1000 + Math.floor(Math.random() * 9000)); }
   function route() {
-    var h = hashId();
     revealed = null;
     tossing = false;
-    if (h) {
-      if (/^[A-Za-z0-9]+$/.test(h) && byId(h)) { me = h; view = lang ? "draw" : "lang"; }
-      else { me = null; view = "badlink"; }
-    } else if (ss("bns-admin") === "1") {
-      me = null; view = "admin";
-    } else {
-      me = null; view = "home";
-    }
+    me = null;
+    view = ss("bns-admin") === "1" ? "admin" : "home";
   }
 
   /* ---------- Viste ---------- */
@@ -301,8 +319,10 @@ footer { display: flex; }
   function headBlock() {
     return '<header><p class="eyebrow">Sorteggio degli abbinamenti</p><h1>Babbo Natale segreto</h1></header>';
   }
-  function footBlock() {
-    return '<footer><button type="button" class="linkbtn" data-act="login">Area admin</button></footer>';
+  function footBlock(showLang) {
+    return '<footer class="foot">' +
+      (showLang ? '<button type="button" class="linkbtn" data-act="chlang">' + esc(t("change")) + '</button>' : '<span></span>') +
+      '<button type="button" class="linkbtn" data-act="login">Area admin</button></footer>';
   }
   function noticeView(title, lines) {
     return headBlock() + '<section class="block"><h2>' + esc(title) + '</h2>' +
@@ -312,24 +332,12 @@ footer { display: flex; }
   function homeView() {
     if (!S.started || S.names.length < 3) {
       return noticeView("Il sorteggio non è ancora pronto", [
-        "L’organizzatore deve ancora avviarlo. Riapri il tuo link tra poco.",
-        "The draw isn’t ready yet. Open your link again soon.",
-        "O sorteio ainda não está pronto. Abra seu link novamente em breve."
+        "L’organizzatore deve ancora avviarlo. Riapri questa pagina tra poco.",
+        "The draw isn’t ready yet. Open this page again soon.",
+        "O sorteio ainda não está pronto. Abra esta página novamente em breve."
       ]);
     }
-    return noticeView("Apri il tuo link personale", [
-      "Per scoprire a chi devi fare il regalo usa il link che l’organizzatore ti ha mandato in privato.",
-      "To find out who you’re giving a gift to, use the personal link the organiser sent you.",
-      "Para descobrir quem você vai presentear, use o link pessoal que o organizador enviou."
-    ]);
-  }
-
-  function badLinkView() {
-    return noticeView("Link non valido · Invalid link · Link inválido", [
-      "Questo link non corrisponde a nessun partecipante. Chiedi all’organizzatore di mandartelo di nuovo.",
-      "This link doesn’t match any participant. Ask the organiser to send it again.",
-      "Este link não corresponde a nenhum participante. Peça ao organizador para enviá-lo de novo."
-    ]);
+    return lang ? whoView() : langView();
   }
 
   function langView() {
@@ -338,7 +346,29 @@ footer { display: flex; }
       '<p class="lede">Choose your language · Escolha o idioma</p></header>' +
       '<ul class="pick">' + opts.map(function (o) {
         return '<li><button type="button" class="pickbtn" data-act="lang" data-id="' + o[0] + '">' + o[1] + '</button></li>';
-      }).join("") + '</ul>';
+      }).join("") + '</ul>' + footBlock();
+  }
+
+  function whoView() {
+    var list = S.names.slice().sort(cmp).map(function (n) {
+      return '<li><button type="button" class="pickbtn" data-act="pick" data-id="' + esc(n.id) + '">' + esc(n.name) + '</button></li>';
+    }).join("");
+    return '<header><p class="eyebrow">Babbo Natale segreto</p><h1>' + esc(t("who")) + '</h1>' +
+      '<p class="lede">' + esc(t("whoHint")) + '</p></header>' +
+      '<ul class="pick">' + list + '</ul>' + footBlock(true);
+  }
+
+  function codeView() {
+    var n = byId(me);
+    if (!n) { view = "home"; return homeView(); }
+    return '<form class="stage" data-form="unlock" autocomplete="off"><div class="tag fade">' +
+      '<p class="small">' + esc(t("codeTitle")) + '</p>' +
+      '<p class="who">' + esc(n.name) + '</p>' +
+      '<p class="small">' + esc(t("codeHint")) + '</p></div>' +
+      '<label for="code">' + esc(t("codeLabel")) + '<input type="text" id="code" class="codeinput" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off"></label>' +
+      '<p class="msg" role="alert">' + esc(codeErr) + '</p>' +
+      '<button type="submit" class="primary big">' + esc(t("cont")) + '</button>' +
+      '<button type="button" data-act="backwho">' + esc(t("back")) + '</button></form>';
   }
 
   function personFoot() {
@@ -347,7 +377,7 @@ footer { display: flex; }
 
   function drawView() {
     var n = byId(me);
-    if (!n) { view = "badlink"; return badLinkView(); }
+    if (!n) { view = "home"; return homeView(); }
     if (!S.started) {
       return '<div class="stage"><div class="tag fade"><p class="small">' + esc(t("hi")) + '</p><p class="who">' + esc(n.name) + '</p>' +
         '<p class="small">' + esc(t("notStarted")) + '</p></div>' + personFoot() + '</div>';
@@ -392,8 +422,10 @@ footer { display: flex; }
     var ids = S.names.map(function (n) { return n.id; });
     var doneCount = S.done.filter(function (id) { return ids.indexOf(id) > -1; }).length;
 
+    var missing = S.names.filter(function (n) { return !S.codes[n.id]; }).length;
     var rows = S.names.length ? S.names.slice().sort(cmp).map(function (n) {
       var d = S.done.indexOf(n.id) > -1;
+      var code = S.codes[n.id];
       var acts;
       if (started) {
         acts = '<button type="button" class="ghost" data-act="copy" data-id="' + esc(n.id) + '" aria-label="Copia il messaggio per ' + esc(n.name) + '">Copia messaggio</button>' +
@@ -401,7 +433,9 @@ footer { display: flex; }
       } else {
         acts = '<button type="button" class="ghost" data-act="rm" data-id="' + esc(n.id) + '" aria-label="Rimuovi ' + esc(n.name) + '">Rimuovi</button>';
       }
-      return '<li class="arow"><span>' + esc(n.name) + '</span><div class="acts">' + acts + '</div></li>';
+      return '<li class="arow"><div class="acol"><span>' + esc(n.name) + '</span>' +
+        (started && code ? '<p class="note">Codice: <strong class="code">' + esc(code) + '</strong></p>' : '') + '</div>' +
+        '<div class="acts">' + acts + '</div></li>';
     }).join("") : '<li class="arow"><span class="note">Nessun nome ancora. Aggiungili qui sopra.</span></li>';
 
     var addBlock = started
@@ -410,16 +444,17 @@ footer { display: flex; }
         '<button type="submit" class="primary">Aggiungi alla lista</button></form>';
 
     var sendNote = started
-      ? '<p class="note">Ogni persona ha un link personale. Tocca «Copia messaggio», incollalo nella chat privata con quella persona e poi segna «Inviato». Link inviati: ' + doneCount + ' su ' + S.names.length + '. Non aprire i link degli altri: mostrano il loro risultato.</p>' +
+      ? '<p class="note">Ogni persona ha il suo codice. Tocca «Copia messaggio», incollalo nella chat privata con quella persona e poi segna «Inviato». Il messaggio contiene l’indirizzo della pagina e il codice. Inviati: ' + doneCount + ' su ' + S.names.length + '. Non usare i codici degli altri: mostrano il loro risultato.</p>' +
+        (missing ? '<button type="button" class="primary" data-act="gen">Genera i codici mancanti</button>' : '') +
         '<textarea id="copyBox" readonly hidden aria-label="Messaggio da copiare"></textarea>'
       : '';
 
     var startBlock;
     if (!started) {
       startBlock = '<button type="button" class="primary big" data-act="start"' + (S.names.length < 3 ? ' disabled' : '') + '>Avvia il sorteggio</button>' +
-        '<p class="note">' + (S.names.length < 3 ? 'Servono almeno 3 partecipanti.' : 'Quando avvii, gli abbinamenti vengono decisi e potrai copiare i link personali.') + '</p>';
+        '<p class="note">' + (S.names.length < 3 ? 'Servono almeno 3 partecipanti.' : 'Quando avvii, gli abbinamenti vengono decisi e ogni persona riceve un codice.') + '</p>';
     } else if (confirmReset) {
-      startBlock = '<p><strong>Sicuro?</strong> Gli abbinamenti attuali vengono cancellati e i link già mandati daranno nuovi risultati dopo un nuovo sorteggio.</p>' +
+      startBlock = '<p><strong>Sicuro?</strong> Gli abbinamenti e i codici attuali vengono cancellati: dopo un nuovo sorteggio dovrai mandare a tutti il nuovo codice.</p>' +
         '<div class="row"><button type="button" class="danger" data-act="reset-yes">Sì, azzera</button><button type="button" data-act="reset-no">Annulla</button></div>';
     } else {
       startBlock = '<button type="button" class="danger" data-act="reset">Azzera il sorteggio</button>';
@@ -434,8 +469,8 @@ footer { display: flex; }
       '<ul class="alist">' + rows + '</ul></section>' +
       '<section class="block"><h2>Link e dettagli</h2>' +
       '<form class="fields" data-form="details">' +
-      '<label for="base">Link condiviso della pagina<input type="text" id="base" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="https://claude.ai/artifact/…" value="' + esc(S.base) + '"></label>' +
-      '<p class="note">Crea il link dal menu Condividi della pagina, incollalo qui e salva. I link personali si costruiscono da questo.</p>' +
+      '<label for="base">Indirizzo della pagina per i partecipanti<input type="text" id="base" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="https://claude.ai/artifact/…" value="' + esc(S.base) + '"></label>' +
+      '<p class="note">L’indirizzo che mandi ai partecipanti: quello di GitHub, se usi la copia lì, oppure quello condiviso da Claude. Incollalo qui e salva.</p>' +
       '<label for="bud">Budget<input type="text" id="bud" maxlength="30" placeholder="Ad esempio 20 €" value="' + esc(S.budget) + '"></label>' +
       '<label for="dat">Data dello scambio<input type="text" id="dat" maxlength="40" placeholder="Ad esempio 24 dicembre" value="' + esc(S.date) + '"></label>' +
       '<button type="submit">Salva</button></form></section>' +
@@ -446,9 +481,9 @@ footer { display: flex; }
     var app = $("app");
     app.innerHTML = view === "admin" ? adminView()
       : view === "login" ? loginView()
-      : view === "draw" || view === "hidden" ? drawView()
       : view === "lang" ? langView()
-      : view === "badlink" ? badLinkView()
+      : view === "code" ? codeView()
+      : view === "draw" || view === "hidden" ? drawView()
       : homeView();
     if (me) { try { document.documentElement.setAttribute("lang", LANGS[lang || "it"]); } catch (e) {} }
     window.scrollTo(0, 0);
@@ -551,14 +586,14 @@ footer { display: flex; }
   function copyMessage(id) {
     var n = byId(id);
     if (!n) return;
-    if (!S.base) {
-      var warn = "Prima incolla il link condiviso della pagina in «Link e dettagli» e salva.";
-      setMsg(warn);
-      toast(warn);
-      return;
-    }
-    var url = S.base.replace(/#.*$/, "") + "#" + n.id;
-    var text = "Ciao " + n.name + "! Questo è il tuo link personale per il Babbo Natale segreto. Aprilo e tocca il pulsante per vedere il tuo amico segreto. Non inoltrarlo a nessuno.\n" + url;
+    var code = S.codes[id];
+    var warn = "";
+    if (!S.base) warn = "Prima incolla l’indirizzo della pagina in «Link e dettagli» e salva.";
+    else if (!code) warn = "Manca il codice di " + n.name + ". Tocca «Genera i codici mancanti».";
+    if (warn) { setMsg(warn); toast(warn); return; }
+    var url = S.base.replace(/#.*$/, "");
+    var text = "Ciao " + n.name + "! Per il Babbo Natale segreto apri questo link: " + url +
+      "\nScegli il tuo nome e inserisci il tuo codice: " + code + "\nNon dirlo a nessuno.";
     var box = $("copyBox");
     function ok() {
       if (box) box.hidden = true;
@@ -598,12 +633,15 @@ footer { display: flex; }
 
   var actions = {
     back: function () { route(); render(); },
+    backwho: function () { me = null; codeErr = ""; view = "home"; render(); },
+    pick: function (id) { me = id; codeErr = ""; view = "code"; render(); },
     lang: function (id) {
       if (!LANGS[id]) return;
       lang = id;
       try { localStorage.setItem("bns-lang", id); } catch (e) {}
+      me = null;
       revealed = null;
-      view = "draw";
+      view = "home";
       render();
     },
     chlang: function () { if (tossing) return; view = "lang"; render(); },
@@ -617,10 +655,16 @@ footer { display: flex; }
     login: function () { loginErr = ""; view = "login"; render(); },
     logout: function () { ss("bns-admin", null); adminMsg = ""; confirmReset = false; view = "home"; render(); },
     copy: copyMessage,
+    gen: function () {
+      var n = clone();
+      S.names.forEach(function (x) { if (!n.codes[x.id]) n.codes[x.id] = newCode(); });
+      save(n);
+    },
     rm: function (id) {
       var n = clone();
       n.names = n.names.filter(function (x) { return x.id !== id; });
       n.done = n.done.filter(function (x) { return x !== id; });
+      delete n.codes[id];
       save(n);
     },
     done: function (id) {
@@ -638,6 +682,8 @@ footer { display: flex; }
       n.started = true;
       n.done = [];
       n.a = btoa(JSON.stringify(map));
+      n.codes = {};
+      S.names.forEach(function (x) { n.codes[x.id] = newCode(); });
       save(n);
     },
     reset: function () { confirmReset = true; render(); },
@@ -647,6 +693,7 @@ footer { display: flex; }
       n.started = false;
       n.a = "";
       n.done = [];
+      n.codes = {};
       save(n);
     }
   };
@@ -688,6 +735,20 @@ footer { display: flex; }
       if (skipped) adminMsg = "";
       save(n);
     },
+    unlock: function () {
+      var c = $("code").value.trim();
+      var real = S.codes[me];
+      if (!real || c !== real) {
+        codeErr = real ? t("wrong") : t("err");
+        var m = document.querySelector(".msg");
+        if (m) m.textContent = codeErr;
+        return;
+      }
+      codeErr = "";
+      revealed = null;
+      view = "draw";
+      render();
+    },
     details: function () {
       var b = $("base").value.trim().replace(/#.*$/, "");
       if (b && !/^https:\/\/\S+$/.test(b)) { setMsg("Il link deve iniziare con https://"); return; }
@@ -711,7 +772,6 @@ footer { display: flex; }
     var fn = forms[e.target.getAttribute("data-form")];
     if (fn) fn(e.target);
   });
-  window.addEventListener("hashchange", function () { route(); render(); });
 
   route();
   render();

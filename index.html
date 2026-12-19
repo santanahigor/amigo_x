@@ -1,0 +1,721 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Babbo Natale segreto</title>
+<meta name="claude:search" content="App per il sorteggio del Babbo Natale segreto, come Drawnames o Secret Santa. Ogni partecipante apre il proprio link personale e tira il nome della persona a cui fare il regalo. Include un'area admin con password per aggiungere i nomi, avviare il sorteggio e copiare i messaggi con i link da mandare. Aspetto sobrio verde e rosso con biglietto regalo.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;700&display=swap">
+<style id="css">
+/* Layout: colonna stretta, il biglietto regalo e' il momento centrale; l'admin e' una lista di nomi con azioni. */
+:root {
+  --bg: #f2f5f0;
+  --surface: #ffffff;
+  --fg: #14281e;
+  --muted: #55695d;
+  --line: #d3ddd5;
+  --accent: #b0202f;
+  --accent-fg: #ffffff;
+  --pine: #1d4a36;
+  --gold: #c99a2e;
+  --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1b14;
+    --surface: #16271e;
+    --fg: #e9f0ea;
+    --muted: #9bb0a2;
+    --line: #2a4034;
+    --accent: #e0505d;
+    --accent-fg: #1b0a0d;
+    --pine: #7fc4a0;
+    --gold: #e0b44f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1b14;
+  --surface: #16271e;
+  --fg: #e9f0ea;
+  --muted: #9bb0a2;
+  --line: #2a4034;
+  --accent: #e0505d;
+  --accent-fg: #1b0a0d;
+  --pine: #7fc4a0;
+  --gold: #e0b44f;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.5;
+  padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+#app { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+h1, h2 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.1; }
+h1 { font-size: clamp(2.2rem, 9vw, 3.1rem); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 1.25rem; font-weight: 700; }
+p { margin: 0; }
+.lede { color: var(--muted); max-width: 46ch; }
+.eyebrow { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+header { display: flex; flex-direction: column; gap: 10px; }
+.block { display: flex; flex-direction: column; gap: 12px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+.row > * { min-width: 0; }
+.note { font-size: 0.88rem; color: var(--muted); }
+.msg { min-height: 1.5em; font-weight: 500; color: var(--accent); }
+
+input[type="text"], input[type="password"], textarea {
+  font: inherit;
+  color: var(--fg);
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  padding: 11px 12px;
+  min-height: 46px;
+  width: 100%;
+}
+textarea { resize: vertical; min-height: 96px; }
+input:focus-visible, textarea:focus-visible, button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+label { display: flex; flex-direction: column; gap: 6px; font-weight: 500; font-size: 0.92rem; }
+.fields { display: flex; flex-direction: column; gap: 12px; }
+
+button {
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 8px;
+  min-height: 46px;
+  padding: 10px 18px;
+  border: 1.5px solid var(--pine);
+  background: transparent;
+  color: var(--pine);
+}
+button:hover:not(:disabled) { background: color-mix(in srgb, var(--pine) 10%, transparent); }
+button:disabled { opacity: 0.5; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+button.primary:hover:not(:disabled) { filter: brightness(1.08); background: var(--accent); }
+button.big { width: 100%; min-height: 56px; font-size: 1.1rem; }
+button.danger { border-color: var(--accent); color: var(--accent); }
+button.ghost { min-height: 38px; padding: 4px 12px; font-weight: 500; border-color: var(--line); color: var(--muted); }
+button.linkbtn { border: 0; background: none; min-height: 40px; padding: 4px 0; font-weight: 500; text-decoration: underline; color: var(--muted); }
+
+.stage { display: flex; flex-direction: column; gap: 14px; }
+.tag {
+  position: relative;
+  background: var(--surface);
+  border: 2px solid var(--pine);
+  border-radius: 14px;
+  padding: 64px 24px 32px;
+  text-align: center;
+  display: flex; flex-direction: column; gap: 10px; align-items: center;
+  min-height: 300px; justify-content: center;
+}
+.tag::before {
+  content: ""; position: absolute; top: 20px; left: 50%; transform: translateX(-50%);
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--pine);
+}
+.tag::after {
+  content: ""; position: absolute; top: 0; left: 50%; width: 2px; height: 30px;
+  background: var(--accent); transform: translateX(-50%);
+}
+.who { font-family: var(--display); font-size: clamp(2rem, 11vw, 3.4rem); font-weight: 700; line-height: 1.05; overflow-wrap: anywhere; max-width: 100%; }
+.who.target { color: var(--accent); }
+.small { color: var(--muted); }
+.meta { margin-top: 6px; padding: 6px 14px; border: 1.5px dashed var(--gold); border-radius: 8px; font-size: 0.95rem; }
+
+.alist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.arow { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.arow > span { overflow-wrap: anywhere; font-weight: 500; min-width: 0; flex: 1 1 120px; }
+.acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.pill { min-height: 38px; padding: 4px 14px; font-weight: 500; border-color: var(--line); color: var(--muted); border-radius: 999px; white-space: nowrap; }
+.pill.on { background: var(--pine); border-color: var(--pine); color: var(--bg); }
+.pill.on:hover:not(:disabled) { background: var(--pine); }
+.status { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.badge { font-size: 0.82rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; border: 1.5px solid var(--gold); }
+.badge.live { border-color: var(--pine); color: var(--pine); }
+.admin-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.pick { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.pickbtn { width: 100%; text-align: left; min-height: 58px; font-size: 1.15rem; font-weight: 500; padding: 12px 18px; background: var(--surface); color: var(--fg); border: 1.5px solid var(--line); }
+.pickbtn:hover:not(:disabled) { border-color: var(--pine); background: var(--surface); }
+.toast { position: fixed; left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); max-width: 528px; margin: 0 auto; padding: 12px 16px; border-radius: 8px; background: var(--pine); color: var(--bg); font-weight: 500; z-index: 20; }
+
+.fade { animation: rise 0.35s ease-out; }
+@keyframes rise { from { transform: translateY(8px); opacity: 0.2; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .fade { animation: none; } }
+footer { display: flex; }
+</style>
+<div id="app"></div>
+<script type="application/json" id="state">{"v":1,"names":[{"id":"nmxuo0rdajn70","name":"Gisele"},{"id":"nmxuo0rdatltv","name":"Fabio"},{"id":"nmxuo0rdam1ko","name":"Rebecca"},{"id":"nmxuo0rdaik04","name":"Inelde"},{"id":"nmxuo0rdag734","name":"Sarah"},{"id":"nmxuo0rday6vq","name":"Rosangela"},{"id":"nmxuo0rdatogz","name":"Raffy"},{"id":"nmxuo0rda19bw","name":"Jean"},{"id":"nmxuo0rda54zq","name":"Higor"},{"id":"nmxuo0rdage2i","name":"Raquel"},{"id":"nmxuo0rdad5ox","name":"Fausto"}],"started":true,"a":"eyJubXh1bzByZGFnNzM0Ijoibm14dW8wcmRhbTFrbyIsIm5teHVvMHJkYW0xa28iOiJubXh1bzByZGF5NnZxIiwibm14dW8wcmRheTZ2cSI6Im5teHVvMHJkYTE5YnciLCJubXh1bzByZGExOWJ3Ijoibm14dW8wcmRhdG9neiIsIm5teHVvMHJkYXRvZ3oiOiJubXh1bzByZGF0bHR2Iiwibm14dW8wcmRhdGx0diI6Im5teHVvMHJkYWdlMmkiLCJubXh1bzByZGFnZTJpIjoibm14dW8wcmRhZDVveCIsIm5teHVvMHJkYWQ1b3giOiJubXh1bzByZGFpazA0Iiwibm14dW8wcmRhaWswNCI6Im5teHVvMHJkYWpuNzAiLCJubXh1bzByZGFqbjcwIjoibm14dW8wcmRhNTR6cSIsIm5teHVvMHJkYTU0enEiOiJubXh1bzByZGFnNzM0In0=","done":[],"base":"https://claude.ai/artifact/SzLYvj7wVvwFJg9nrSzJDn","budget":"15","date":"24/12/2026"}</script>
+<script id="main">
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+
+  var ADMIN_USER = "admin";
+  var ADMIN_PASS = "mantova26";
+
+  /* Parti fisse del documento, usate per ripubblicare la pagina con lo stato aggiornato. */
+  var SK_OPEN = '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>';
+  var TITLE_TAG = '<title>Babbo Natale segreto</title>';
+  var META_SEARCH = '<meta name="claude:search" content="App per il sorteggio del Babbo Natale segreto, come Drawnames o Secret Santa. Ogni partecipante apre il proprio link personale e tira il nome della persona a cui fare il regalo. Include un\'area admin con password per aggiungere i nomi, avviare il sorteggio e copiare i messaggi con i link da mandare. Aspetto sobrio verde e rosso con biglietto regalo.">';
+  var META_FIT = '<meta name="claude:viewport-fit-sides" content="cover">';
+  var FONT_LINK = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;700&display=swap">';
+  var MAIN_SRC = $("main").textContent;
+  var CSS_SRC = $("css").textContent;
+
+  var S = {};
+  try { S = JSON.parse($("state").textContent) || {}; } catch (e) { S = {}; }
+  S.names = Array.isArray(S.names) ? S.names : [];
+  S.done = Array.isArray(S.done) ? S.done : [];
+  S.started = !!S.started;
+  S.a = typeof S.a === "string" ? S.a : "";
+  S.base = typeof S.base === "string" ? S.base : "";
+  S.budget = typeof S.budget === "string" ? S.budget : "";
+  S.date = typeof S.date === "string" ? S.date : "";
+
+  function ss(k, v) {
+    try {
+      if (v === undefined) return sessionStorage.getItem(k);
+      if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v);
+    } catch (e) {}
+    return null;
+  }
+
+  var view = "home";
+  var me = null, revealed = null, tossing = false;
+  var confirmReset = false, busy = false, adminMsg = "", loginErr = "";
+  adminMsg = ss("bns-msg") || "";
+  ss("bns-msg", null);
+
+  var LANGS = { it: "it", en: "en-GB", pt: "pt-BR" };
+  var T = {
+    it: {
+      hi: "Ciao",
+      warn: "Prima di ritirare il nome, assicurati che nessuno stia guardando.",
+      go: "Clicca qui per vedere il tuo amico segreto",
+      drawing: "Sto tirando il nome…",
+      giftFor: "{n}, il tuo regalo è per",
+      keep: "Tienilo segreto.",
+      budget: "Budget",
+      exch: "Scambio",
+      hide: "Nascondi",
+      hiddenTitle: "Il risultato è nascosto.",
+      showAgain: "Mostra di nuovo il mio nome",
+      notStarted: "Il sorteggio non è ancora iniziato. Riapri questo link tra poco.",
+      err: "Qualcosa non va con il sorteggio. Avvisa l’organizzatore.",
+      change: "Cambia lingua"
+    },
+    en: {
+      hi: "Hi",
+      warn: "Before you draw your name, make sure nobody is watching.",
+      go: "Click here to see your secret friend",
+      drawing: "Drawing the name…",
+      giftFor: "{n}, your gift is for",
+      keep: "Keep it secret.",
+      budget: "Budget",
+      exch: "Gift exchange",
+      hide: "Hide",
+      hiddenTitle: "The result is hidden.",
+      showAgain: "Show my name again",
+      notStarted: "The draw hasn’t started yet. Open this link again soon.",
+      err: "Something went wrong with the draw. Let the organiser know.",
+      change: "Change language"
+    },
+    pt: {
+      hi: "Oi",
+      warn: "Antes de tirar o nome, certifique-se de que ninguém está olhando.",
+      go: "Clique aqui para ver seu amigo secreto",
+      drawing: "Tirando o nome…",
+      giftFor: "{n}, seu presente é para",
+      keep: "Mantenha em segredo.",
+      budget: "Orçamento",
+      exch: "Troca",
+      hide: "Ocultar",
+      hiddenTitle: "O resultado está oculto.",
+      showAgain: "Mostrar meu nome de novo",
+      notStarted: "O sorteio ainda não começou. Abra este link novamente em breve.",
+      err: "Algo deu errado com o sorteio. Avise o organizador.",
+      change: "Mudar idioma"
+    }
+  };
+  var lang = null;
+  try { var sl = localStorage.getItem("bns-lang"); if (sl && LANGS[sl]) lang = sl; } catch (e) {}
+  function t(k, n) {
+    var s = (T[lang || "it"] || T.it)[k];
+    return n === undefined ? s : s.replace("{n}", n);
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function cmp(a, b) { return a.name.localeCompare(b.name, "it", { sensitivity: "base" }); }
+  function byId(id) { for (var i = 0; i < S.names.length; i++) if (S.names[i].id === id) return S.names[i]; return null; }
+  function assignMap() { try { return JSON.parse(atob(S.a)) || {}; } catch (e) { return {}; } }
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function newId() { return "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function clone() {
+    return { v: 1, names: S.names.slice(), started: S.started, a: S.a, done: S.done.slice(), base: S.base, budget: S.budget, date: S.date };
+  }
+
+  /* Il link personale e' la pagina con # e l'identificativo della persona. */
+  function hashId() {
+    var h = "";
+    try { h = decodeURIComponent((location.hash || "").replace(/^#/, "")); } catch (e) { h = ""; }
+    return h;
+  }
+  function route() {
+    var h = hashId();
+    revealed = null;
+    tossing = false;
+    if (h) {
+      if (/^[A-Za-z0-9]+$/.test(h) && byId(h)) { me = h; view = lang ? "draw" : "lang"; }
+      else { me = null; view = "badlink"; }
+    } else if (ss("bns-admin") === "1") {
+      me = null; view = "admin";
+    } else {
+      me = null; view = "home";
+    }
+  }
+
+  /* ---------- Viste ---------- */
+
+  function headBlock() {
+    return '<header><p class="eyebrow">Sorteggio degli abbinamenti</p><h1>Babbo Natale segreto</h1></header>';
+  }
+  function footBlock() {
+    return '<footer><button type="button" class="linkbtn" data-act="login">Area admin</button></footer>';
+  }
+  function noticeView(title, lines) {
+    return headBlock() + '<section class="block"><h2>' + esc(title) + '</h2>' +
+      lines.map(function (l) { return '<p class="lede">' + esc(l) + '</p>'; }).join("") + '</section>' + footBlock();
+  }
+
+  function homeView() {
+    if (!S.started || S.names.length < 3) {
+      return noticeView("Il sorteggio non è ancora pronto", [
+        "L’organizzatore deve ancora avviarlo. Riapri il tuo link tra poco.",
+        "The draw isn’t ready yet. Open your link again soon.",
+        "O sorteio ainda não está pronto. Abra seu link novamente em breve."
+      ]);
+    }
+    return noticeView("Apri il tuo link personale", [
+      "Per scoprire a chi devi fare il regalo usa il link che l’organizzatore ti ha mandato in privato.",
+      "To find out who you’re giving a gift to, use the personal link the organiser sent you.",
+      "Para descobrir quem você vai presentear, use o link pessoal que o organizador enviou."
+    ]);
+  }
+
+  function badLinkView() {
+    return noticeView("Link non valido · Invalid link · Link inválido", [
+      "Questo link non corrisponde a nessun partecipante. Chiedi all’organizzatore di mandartelo di nuovo.",
+      "This link doesn’t match any participant. Ask the organiser to send it again.",
+      "Este link não corresponde a nenhum participante. Peça ao organizador para enviá-lo de novo."
+    ]);
+  }
+
+  function langView() {
+    var opts = [["it", "Italiano"], ["en", "English (UK)"], ["pt", "Português (Brasil)"]];
+    return '<header><p class="eyebrow">Babbo Natale segreto</p><h1>Scegli la lingua</h1>' +
+      '<p class="lede">Choose your language · Escolha o idioma</p></header>' +
+      '<ul class="pick">' + opts.map(function (o) {
+        return '<li><button type="button" class="pickbtn" data-act="lang" data-id="' + o[0] + '">' + o[1] + '</button></li>';
+      }).join("") + '</ul>';
+  }
+
+  function personFoot() {
+    return '<button type="button" class="linkbtn" data-act="chlang">' + esc(t("change")) + '</button>';
+  }
+
+  function drawView() {
+    var n = byId(me);
+    if (!n) { view = "badlink"; return badLinkView(); }
+    if (!S.started) {
+      return '<div class="stage"><div class="tag fade"><p class="small">' + esc(t("hi")) + '</p><p class="who">' + esc(n.name) + '</p>' +
+        '<p class="small">' + esc(t("notStarted")) + '</p></div>' + personFoot() + '</div>';
+    }
+    if (view === "hidden") {
+      return '<div class="stage"><div class="tag fade"><p class="who">' + esc(n.name) + '</p>' +
+        '<p class="small">' + esc(t("hiddenTitle")) + '</p></div>' +
+        '<button type="button" class="primary big" data-act="show">' + esc(t("showAgain")) + '</button>' + personFoot() + '</div>';
+    }
+    if (revealed) {
+      var meta = [];
+      if (S.budget) meta.push(esc(t("budget")) + ": " + esc(S.budget));
+      if (S.date) meta.push(esc(t("exch")) + ": " + esc(S.date));
+      return '<div class="stage"><div class="tag fade">' +
+        '<p class="small">' + esc(t("giftFor", n.name)) + '</p>' +
+        '<p class="who target">' + esc(revealed) + '</p>' +
+        (meta.length ? '<p class="meta">' + meta.join(" · ") + '</p>' : '') +
+        '<p class="small">' + esc(t("keep")) + '</p></div>' +
+        '<button type="button" class="primary big" data-act="hide">' + esc(t("hide")) + '</button>' + personFoot() + '</div>';
+    }
+    return '<div class="stage"><div class="tag fade">' +
+      '<p class="small" id="hello">' + esc(t("hi")) + '</p>' +
+      '<p class="who" id="whoMe">' + esc(n.name) + '</p>' +
+      '<p class="small" id="hint">' + esc(t("warn")) + '</p>' +
+      '<p class="who target" id="slot" hidden></p></div>' +
+      '<button type="button" class="primary big" id="tossBtn" data-act="toss">' + esc(t("go")) + '</button>' + personFoot() + '</div>';
+  }
+
+  function loginView() {
+    return headBlock() +
+      '<form class="block" data-form="login" autocomplete="off"><h2>Area admin</h2>' +
+      '<div class="fields">' +
+      '<label for="lu">Username<input type="text" id="lu" autocapitalize="none" autocorrect="off" spellcheck="false"></label>' +
+      '<label for="lp">Password<input type="password" id="lp"></label></div>' +
+      '<p class="msg" role="alert">' + esc(loginErr) + '</p>' +
+      '<button type="submit" class="primary big">Entra</button>' +
+      '<button type="button" data-act="back">Torna indietro</button></form>';
+  }
+
+  function adminView() {
+    var started = S.started;
+    var ids = S.names.map(function (n) { return n.id; });
+    var doneCount = S.done.filter(function (id) { return ids.indexOf(id) > -1; }).length;
+
+    var rows = S.names.length ? S.names.slice().sort(cmp).map(function (n) {
+      var d = S.done.indexOf(n.id) > -1;
+      var acts;
+      if (started) {
+        acts = '<button type="button" class="ghost" data-act="copy" data-id="' + esc(n.id) + '" aria-label="Copia il messaggio per ' + esc(n.name) + '">Copia messaggio</button>' +
+          '<button type="button" class="pill' + (d ? ' on' : '') + '" data-act="done" data-id="' + esc(n.id) + '" aria-pressed="' + d + '">' + (d ? 'Inviato' : 'Da inviare') + '</button>';
+      } else {
+        acts = '<button type="button" class="ghost" data-act="rm" data-id="' + esc(n.id) + '" aria-label="Rimuovi ' + esc(n.name) + '">Rimuovi</button>';
+      }
+      return '<li class="arow"><span>' + esc(n.name) + '</span><div class="acts">' + acts + '</div></li>';
+    }).join("") : '<li class="arow"><span class="note">Nessun nome ancora. Aggiungili qui sopra.</span></li>';
+
+    var addBlock = started
+      ? '<p class="note">Il sorteggio è avviato, quindi i nomi sono bloccati. Per aggiungerne o toglierne, azzera il sorteggio qui sotto e rifallo.</p>'
+      : '<form class="block" data-form="add"><label for="newNames">Nuovi nomi, uno per riga<textarea id="newNames" placeholder="Anna&#10;Marco&#10;Giulia" maxlength="2000"></textarea></label>' +
+        '<button type="submit" class="primary">Aggiungi alla lista</button></form>';
+
+    var sendNote = started
+      ? '<p class="note">Ogni persona ha un link personale. Tocca «Copia messaggio», incollalo nella chat privata con quella persona e poi segna «Inviato». Link inviati: ' + doneCount + ' su ' + S.names.length + '. Non aprire i link degli altri: mostrano il loro risultato.</p>' +
+        '<textarea id="copyBox" readonly hidden aria-label="Messaggio da copiare"></textarea>'
+      : '';
+
+    var startBlock;
+    if (!started) {
+      startBlock = '<button type="button" class="primary big" data-act="start"' + (S.names.length < 3 ? ' disabled' : '') + '>Avvia il sorteggio</button>' +
+        '<p class="note">' + (S.names.length < 3 ? 'Servono almeno 3 partecipanti.' : 'Quando avvii, gli abbinamenti vengono decisi e potrai copiare i link personali.') + '</p>';
+    } else if (confirmReset) {
+      startBlock = '<p><strong>Sicuro?</strong> Gli abbinamenti attuali vengono cancellati e i link già mandati daranno nuovi risultati dopo un nuovo sorteggio.</p>' +
+        '<div class="row"><button type="button" class="danger" data-act="reset-yes">Sì, azzera</button><button type="button" data-act="reset-no">Annulla</button></div>';
+    } else {
+      startBlock = '<button type="button" class="danger" data-act="reset">Azzera il sorteggio</button>';
+    }
+
+    return '<div class="admin-top"><header><p class="eyebrow">Area admin</p><h1>Babbo Natale segreto</h1></header>' +
+      '<button type="button" class="ghost" data-act="logout">Esci</button></div>' +
+      '<section class="block"><div class="status"><span class="badge' + (started ? ' live' : '') + '">' + (started ? 'Sorteggio avviato' : 'Sorteggio non avviato') + '</span>' +
+      '<span class="note">' + S.names.length + (S.names.length === 1 ? ' partecipante' : ' partecipanti') + '</span></div>' +
+      '<p class="msg" id="adminMsg" role="status">' + esc(adminMsg) + '</p></section>' +
+      '<section class="block"><h2>Partecipanti</h2>' + addBlock + sendNote +
+      '<ul class="alist">' + rows + '</ul></section>' +
+      '<section class="block"><h2>Link e dettagli</h2>' +
+      '<form class="fields" data-form="details">' +
+      '<label for="base">Link condiviso della pagina<input type="text" id="base" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="https://claude.ai/artifact/…" value="' + esc(S.base) + '"></label>' +
+      '<p class="note">Crea il link dal menu Condividi della pagina, incollalo qui e salva. I link personali si costruiscono da questo.</p>' +
+      '<label for="bud">Budget<input type="text" id="bud" maxlength="30" placeholder="Ad esempio 20 €" value="' + esc(S.budget) + '"></label>' +
+      '<label for="dat">Data dello scambio<input type="text" id="dat" maxlength="40" placeholder="Ad esempio 24 dicembre" value="' + esc(S.date) + '"></label>' +
+      '<button type="submit">Salva</button></form></section>' +
+      '<section class="block"><h2>Sorteggio</h2>' + startBlock + '</section>';
+  }
+
+  function render() {
+    var app = $("app");
+    app.innerHTML = view === "admin" ? adminView()
+      : view === "login" ? loginView()
+      : view === "draw" || view === "hidden" ? drawView()
+      : view === "lang" ? langView()
+      : view === "badlink" ? badLinkView()
+      : homeView();
+    if (me) { try { document.documentElement.setAttribute("lang", LANGS[lang || "it"]); } catch (e) {} }
+    window.scrollTo(0, 0);
+  }
+
+  function setMsg(t) {
+    adminMsg = t;
+    var el = $("adminMsg");
+    if (el) el.textContent = t;
+  }
+
+  /* ---------- Salvataggio ---------- */
+
+  function buildDoc(next) {
+    var json = JSON.stringify(next).replace(/</g, "\\u003c");
+    var s = "script";
+    return SK_OPEN + TITLE_TAG + META_SEARCH + META_FIT + FONT_LINK +
+      '<style id="css">' + CSS_SRC + "</style>" +
+      '<div id="app"></div>' +
+      "<" + s + ' type="application/json" id="state">' + json + "</" + s + ">" +
+      "<" + s + ' id="main">' + MAIN_SRC + "</" + s + ">" +
+      "</body></html>";
+  }
+
+  function errText(e) {
+    var c = e && e.code;
+    if (c === "not_writer" || c === "not_granted" || c === "none" || c === "not_declared" || c === "capability_disabled") {
+      return "Solo il proprietario della pagina può salvare. Apri la pagina dal tuo account Claude.";
+    }
+    if (c === "conflict") return "La pagina è stata aggiornata nel frattempo e si sta ricaricando.";
+    if (c === "rate_limited") return "Troppe modifiche ravvicinate. Aspetta qualche secondo e riprova.";
+    return "Salvataggio non riuscito. Riprova.";
+  }
+
+  function save(next) {
+    if (busy) return;
+    busy = true;
+    setMsg("Salvo…");
+    ss("bns-msg", "Modifica salvata.");
+    var go = (window.claude && window.claude.use) ? window.claude.use("artifact") : Promise.resolve(null);
+    go.then(function (art) {
+      if (!art) throw { code: "none" };
+      return art.publish(buildDoc(next));
+    }).then(function () {
+      /* la pagina si ricarica da sola sulla nuova versione */
+      setMsg("Salvato.");
+    }).catch(function (e) {
+      busy = false;
+      confirmReset = false;
+      ss("bns-msg", null);
+      setMsg(errText(e));
+    });
+  }
+
+  /* ---------- Azioni ---------- */
+
+  function toss() {
+    if (tossing || !me) return;
+    var finalName = (byId(assignMap()[me]) || {}).name;
+    if (!finalName) {
+      var h = $("hint");
+      if (h) h.textContent = t("err");
+      return;
+    }
+    tossing = true;
+    var btn = $("tossBtn");
+    if (btn) btn.disabled = true;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function finish() { tossing = false; revealed = finalName; render(); }
+    if (reduce) { finish(); return; }
+    var pool = S.names.filter(function (n) { return n.id !== me; }).map(function (n) { return n.name; });
+    var hello = $("hello"), who = $("whoMe"), hint = $("hint"), slot = $("slot");
+    if (hello) hello.hidden = true;
+    if (who) who.hidden = true;
+    if (hint) hint.textContent = t("drawing");
+    if (slot) slot.hidden = false;
+    var t = 0;
+    var iv = setInterval(function () {
+      if (slot) slot.textContent = pool[Math.floor(Math.random() * pool.length)];
+      t += 90;
+      if (t >= 1700) { clearInterval(iv); finish(); }
+    }, 90);
+  }
+
+  function toast(text) {
+    var el = document.getElementById("toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "toast";
+      el.className = "toast";
+      el.setAttribute("role", "status");
+      document.body.appendChild(el);
+    }
+    el.textContent = text;
+    el.hidden = false;
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(function () { el.hidden = true; }, 4000);
+  }
+
+  function copyMessage(id) {
+    var n = byId(id);
+    if (!n) return;
+    if (!S.base) {
+      var warn = "Prima incolla il link condiviso della pagina in «Link e dettagli» e salva.";
+      setMsg(warn);
+      toast(warn);
+      return;
+    }
+    var url = S.base.replace(/#.*$/, "") + "#" + n.id;
+    var text = "Ciao " + n.name + "! Questo è il tuo link personale per il Babbo Natale segreto. Aprilo e tocca il pulsante per vedere il tuo amico segreto. Non inoltrarlo a nessuno.\n" + url;
+    var box = $("copyBox");
+    function ok() {
+      if (box) box.hidden = true;
+      toast("Messaggio per " + n.name + " copiato. Incollalo nella chat con " + n.name + ".");
+    }
+    function manual() {
+      if (box) {
+        box.hidden = false;
+        box.value = text;
+        box.focus();
+        box.select();
+        try { box.scrollIntoView({ block: "center" }); } catch (e) {}
+      }
+      toast("Copia a mano il testo che vedi e mandalo a " + n.name + ".");
+    }
+    function legacy() {
+      if (!box) return false;
+      var done = false;
+      try {
+        box.hidden = false;
+        box.value = text;
+        box.focus();
+        box.select();
+        box.setSelectionRange(0, text.length);
+        done = document.execCommand("copy");
+      } catch (e) { done = false; }
+      if (done) box.hidden = true;
+      return done;
+    }
+    if (legacy()) { ok(); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok, manual);
+    } else {
+      manual();
+    }
+  }
+
+  var actions = {
+    back: function () { route(); render(); },
+    lang: function (id) {
+      if (!LANGS[id]) return;
+      lang = id;
+      try { localStorage.setItem("bns-lang", id); } catch (e) {}
+      revealed = null;
+      view = "draw";
+      render();
+    },
+    chlang: function () { if (tossing) return; view = "lang"; render(); },
+    toss: toss,
+    hide: function () { view = "hidden"; revealed = null; render(); },
+    show: function () {
+      revealed = (byId(assignMap()[me]) || {}).name || null;
+      view = "draw";
+      render();
+    },
+    login: function () { loginErr = ""; view = "login"; render(); },
+    logout: function () { ss("bns-admin", null); adminMsg = ""; confirmReset = false; view = "home"; render(); },
+    copy: copyMessage,
+    rm: function (id) {
+      var n = clone();
+      n.names = n.names.filter(function (x) { return x.id !== id; });
+      n.done = n.done.filter(function (x) { return x !== id; });
+      save(n);
+    },
+    done: function (id) {
+      var n = clone();
+      var i = n.done.indexOf(id);
+      if (i > -1) n.done.splice(i, 1); else n.done.push(id);
+      save(n);
+    },
+    start: function () {
+      if (S.names.length < 3) { setMsg("Servono almeno 3 partecipanti."); return; }
+      var order = shuffle(S.names.map(function (n) { return n.id; }));
+      var map = {};
+      for (var i = 0; i < order.length; i++) map[order[i]] = order[(i + 1) % order.length];
+      var n = clone();
+      n.started = true;
+      n.done = [];
+      n.a = btoa(JSON.stringify(map));
+      save(n);
+    },
+    reset: function () { confirmReset = true; render(); },
+    "reset-no": function () { confirmReset = false; render(); },
+    "reset-yes": function () {
+      var n = clone();
+      n.started = false;
+      n.a = "";
+      n.done = [];
+      save(n);
+    }
+  };
+
+  var forms = {
+    login: function () {
+      var u = $("lu").value.trim(), p = $("lp").value;
+      if (u === ADMIN_USER && p === ADMIN_PASS) {
+        ss("bns-admin", "1");
+        loginErr = "";
+        adminMsg = "";
+        view = "admin";
+        render();
+      } else {
+        loginErr = "Username o password non corretti.";
+        var m = document.querySelector(".msg");
+        if (m) m.textContent = loginErr;
+      }
+    },
+    add: function () {
+      var raw = $("newNames").value;
+      var parts = raw.split(/[\n,;]+/);
+      var n = clone();
+      var seen = {};
+      n.names.forEach(function (x) { seen[x.name.toLowerCase()] = true; });
+      var added = 0, skipped = 0;
+      parts.forEach(function (p) {
+        var v = p.trim().replace(/\s+/g, " ").slice(0, 30);
+        if (!v) return;
+        if (seen[v.toLowerCase()] || n.names.length >= 100) { skipped++; return; }
+        seen[v.toLowerCase()] = true;
+        n.names.push({ id: newId(), name: v });
+        added++;
+      });
+      if (!added) {
+        setMsg(skipped ? "Quei nomi sono già nella lista. Aggiungi un cognome o un’iniziale per distinguerli." : "Scrivi almeno un nome.");
+        return;
+      }
+      if (skipped) adminMsg = "";
+      save(n);
+    },
+    details: function () {
+      var b = $("base").value.trim().replace(/#.*$/, "");
+      if (b && !/^https:\/\/\S+$/.test(b)) { setMsg("Il link deve iniziare con https://"); return; }
+      var n = clone();
+      n.base = b;
+      n.budget = $("bud").value.trim().slice(0, 30);
+      n.date = $("dat").value.trim().slice(0, 40);
+      save(n);
+    }
+  };
+
+  var app = $("app");
+  app.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-act]");
+    if (!b || b.disabled) return;
+    var fn = actions[b.getAttribute("data-act")];
+    if (fn) fn(b.getAttribute("data-id"));
+  });
+  app.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var fn = forms[e.target.getAttribute("data-form")];
+    if (fn) fn(e.target);
+  });
+  window.addEventListener("hashchange", function () { route(); render(); });
+
+  route();
+  render();
+})();
+</script>
+
+</body></html>
